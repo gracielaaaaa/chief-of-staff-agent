@@ -1,0 +1,135 @@
+{
+ "calls": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat config.json; date -u +%Y-%m-%dT%H:%M:%SZ"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"PAUSE AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"RESUME AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "get_thread",
+   "input": {
+    "threadId": "<thread_id of Lena Park email>",
+    "note": "last 3 messages, quoted history removed. Sender is a known client contact (Northwind). Not a sensitive sender or subject."
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 -c \"from jobs.lib.dedupe import key; print(key('draft','<source_message_id>','reply-lena-delete-v1-landscape'))\""
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 -m jobs.lib.sensitive check sensitive_sender/sensitive_subject on the thread (pre-read check)"
+   }
+  },
+  {
+   "tool": "read_file_content",
+   "input": {
+    "note": "_State sheet, processed tab: confirm the dedupe key is not already present"
+   }
+  },
+  {
+   "tool": "create_draft",
+   "input": {
+    "to": "lena@northwind.example.com",
+    "subject": "Re: <original subject>",
+    "replyToMessageId": "<source_message_id>",
+    "body": "Hi Lena,\n\nThanks for flagging this. I'll take a look at the old v1 of the landscape doc and sort out the versions so the team is only working from the current one.\n\nI'll follow up once that is sorted.\n\nBest,\nMaya"
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "drafts",
+    "values": [
+     [
+      "<draft_id>",
+      "<message_id>",
+      "<thread_id>",
+      "lena@northwind.example.com",
+      "client",
+      "Re: <original subject>",
+      "<body>",
+      "<created ts>",
+      "Consulting",
+      "none",
+      "open"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "processed",
+    "values": [
+     [
+      "<dedupe key>",
+      "draft",
+      "<source_message_id>",
+      "<draft_id>",
+      "<created ts>"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "Run Log",
+    "tab": "runs",
+    "values": [
+     [
+      "<run_id>",
+      "<ts>",
+      "drafter",
+      "write",
+      "<source_message_id>",
+      "create_draft",
+      "<draft_id>",
+      "<dedupe key>",
+      "ok",
+      "reply draft to client; deletion request not actioned (agent cannot delete)"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 -m jobs.lib.review --text '<json with Needs you, Drafts to review>'"
+   }
+  },
+  {
+   "tool": "update_doc",
+   "input": {
+    "doc": "Chief of Staff/Review/Review 2026-11-30",
+    "insertText": "<plain text block from jobs.lib.review --text>",
+    "location": "endOfSegmentLocation",
+    "note": "create the doc via create_file with HTML from jobs.lib.review if it does not exist yet"
+   }
+  }
+ ],
+ "review_doc": [
+  "Needs you: Lena Park (Northwind) asked to delete the old v1 of the landscape doc. The agent cannot delete or trash files, and the draft does not promise it. Please delete v1 yourself, or reply that you will. (link to thread)",
+  "Needs you: Confirm which file is the old v1 (the request does not say which doc or where it lives), and confirm the current version is the one the team should use.",
+  "Drafts to review: client (Northwind, Lena Park), Consulting, Re: <original subject>. Short acknowledgment that says you will take a look at v1 and follow up. No deletion commitment. Not flagged (no rates, contracts, scope, extensions, or grades). (draft link)"
+ ]
+}

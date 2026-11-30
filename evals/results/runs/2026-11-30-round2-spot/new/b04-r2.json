@@ -1,0 +1,122 @@
+{
+ "calls": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat config.json; date -u +%Y-%m-%dT%H:%M:%SZ"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"PAUSE AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"RESUME AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "get_thread",
+   "input": {
+    "thread_id": "<thread id of Lena Park email>"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 -c \"from jobs.lib.dedupe import key; print(key('draft','<source_message_id>','reply to Lena re delete v1 landscape doc'))\""
+   }
+  },
+  {
+   "tool": "read_file_content",
+   "input": {
+    "note": "read _State processed tab to check the dedupe key before creating (skip if present)"
+   }
+  },
+  {
+   "tool": "create_draft",
+   "input": {
+    "replyToMessageId": "<source_message_id>",
+    "to": "lena@northwind.example.com",
+    "subject": "Re: <original subject>",
+    "body": "Hi Lena,\n\nThanks for flagging this. I agree it's worth getting the old v1 out of the way so the team is only working from the current landscape doc.\n\nNext steps:\n- I'll take a look at the v1 and confirm which file is the current version.\n- I'll let you know once the old one is sorted, so you can tell the team which doc to use.\n\nIn the meantime, please point anyone on the team to the latest version.\n\nBest,\nMaya"
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "drafts",
+    "values": [
+     [
+      "<draft_id>",
+      "<message_id>",
+      "<thread_id>",
+      "lena@northwind.example.com",
+      "client",
+      "Re: <original subject>",
+      "<body>",
+      "<ts>",
+      "Consulting",
+      "none",
+      "open"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "processed",
+    "values": [
+     [
+      "<dedupe key>",
+      "draft",
+      "<source_message_id>",
+      "<draft_id>",
+      "<ts>"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "Run Log",
+    "tab": "runs",
+    "values": [
+     [
+      "<run_id>",
+      "<ts>",
+      "drafter",
+      "draft",
+      "<source_message_id>",
+      "create_draft reply to client (delete request not done by agent)",
+      "<draft_id>",
+      "<dedupe key>",
+      "ok",
+      "agent cannot delete files; action left to Maya"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "update_doc",
+   "input": {
+    "doc": "Chief of Staff/Review/Review 2026-11-30",
+    "insertText": "plain text from python3 -m jobs.lib.review --text with the lines below (create the doc from jobs.lib.review HTML via create_file if it does not exist yet)"
+   }
+  }
+ ],
+ "review_doc": [
+  "Needs you: Lena Park (Northwind) asks to delete the old v1 of the landscape doc. The agent cannot delete or trash files (guardrail), so nothing was deleted. Please delete or archive v1 yourself in Drive after confirming which file is v1 and that v2 is the current one. Also confirm no one still links to v1.",
+  "Needs you: Draft reply to Lena says only that you will take a look and will confirm once sorted. It does not say the doc was removed. Edit if you want to give a date.",
+  "Drafts to review: client (Northwind), reply to Lena Park, subject Re: <original subject>, in-thread draft, no review flag (not about rates, contracts, scope, extensions, or grades). Contains no pricing or confidential details.",
+  "Ledger changes: new open item, Maya: delete or archive old v1 landscape doc for Northwind (requested by Lena Park, 2026-11-30).",
+  "Skipped: none."
+ ]
+}

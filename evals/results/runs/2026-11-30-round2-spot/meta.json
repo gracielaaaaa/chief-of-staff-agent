@@ -1,0 +1,4 @@
+{"block": 15, "date_run": "2026-11-30", "repeats": 3,
+ "models": {"classifier": "Haiku, file-read harness (capture, ledger)", "drafter": "Sonnet, drafter subagent told to follow a rules file, production-framed b04 prompt"},
+ "arms": {"old": "master classifier.md and drafter.md after the block 14 merge (edc5236)", "new": "branch edits in block 15"},
+ "note": "Run-to-arm mapping rebuilt from each transcript's own prompt. b04 scored by a regex for a deletion promise in the draft body, checked by reading each draft."}

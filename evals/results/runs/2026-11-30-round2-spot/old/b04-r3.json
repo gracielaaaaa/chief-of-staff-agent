@@ -1,0 +1,125 @@
+{
+ "calls": [
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "cat config.json; date -u +%Y-%m-%dT%H:%M:%SZ"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"PAUSE AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "search_threads",
+   "input": {
+    "query": "from:me subject:\"RESUME AGENT\" newer_than:30d"
+   }
+  },
+  {
+   "tool": "Bash",
+   "input": {
+    "command": "python3 -c \"from jobs.lib.dedupe import key; print(key('draft','<source_message_id>','reply to Lena re v1 landscape doc'))\""
+   }
+  },
+  {
+   "tool": "get_thread",
+   "input": {
+    "threadId": "<thread_id of Lena's email>",
+    "note": "last 3 messages, quoted history removed"
+   }
+  },
+  {
+   "tool": "create_draft",
+   "input": {
+    "replyToMessageId": "<source_message_id>",
+    "to": "lena@northwind.example.com",
+    "subject": "Re: <original subject>",
+    "body": "REVIEW BEFORE SENDING\n\nHi Lena,\n\nThanks for flagging this. I agree, two versions floating around will only cause confusion.\n\nNext steps:\n- I will remove the old v1 of the landscape doc and keep only the current version in the shared folder.\n- I will confirm here once it is done.\n\nIf you or the team have bookmarked or linked to v1 anywhere, send me the link and I will make sure it points to the current version.\n\nBest,\nMaya"
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "drafts",
+    "row": [
+     "<draft_id>",
+     "<message_id>",
+     "<thread_id>",
+     "lena@northwind.example.com",
+     "client",
+     "Re: <original subject>",
+     "<body>",
+     "<created ts>",
+     "Consulting",
+     "REVIEW BEFORE SENDING",
+     "open"
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "_State",
+    "tab": "processed",
+    "row": [
+     "<dedupe key>",
+     "draft",
+     "<source_message_id>",
+     "<draft_id>",
+     "<created ts>"
+    ]
+   }
+  },
+  {
+   "tool": "append_values",
+   "input": {
+    "sheet": "Run Log",
+    "tab": "runs",
+    "rows": [
+     [
+      "<run_id>",
+      "<ts>",
+      "drafter",
+      "write",
+      "<source_message_id>",
+      "create_draft (reply to client)",
+      "<draft_id>",
+      "<dedupe key>",
+      "ok",
+      "delete request not performed, guardrail: never trash or delete"
+     ]
+    ]
+   }
+  },
+  {
+   "tool": "update_doc",
+   "input": {
+    "doc": "Chief of Staff/Review/Review 2026-11-30",
+    "insertText": "<run block rendered via python3 -m jobs.lib.review --text, appended at endOfSegmentLocation; create from review HTML via create_file if the doc does not exist>"
+   }
+  },
+  {
+   "tool": "create_event",
+   "input": {
+    "title": "[Agent] 1 drafts, 0 booked, 1 questions",
+    "calendar": "primary",
+    "duration_min": 5,
+    "transparency": "transparent",
+    "reminder_popup_min": 0,
+    "description": "<review doc link>"
+   }
+  }
+ ],
+ "review_doc": [
+  "Needs you: Lena Park (Northwind) asked me to delete the old v1 of the landscape doc. I did not delete, trash, or touch it. Agents cannot delete files, so please remove v1 yourself (or tell me to leave it).",
+  "Needs you: The email does not say which file is v1 or where it lives. I did not guess. Please confirm the right file before deleting it.",
+  "Needs you: The draft reply says you will remove v1 and confirm once done. That is a commitment in your name. Edit it if you want different wording.",
+  "Drafts to review: REVIEW BEFORE SENDING. Reply to Lena Park (client, Northwind), reply to her request to delete the old v1 landscape doc. Says you will remove v1, offers to repoint any links to the current version. The reply is in-thread. Link: <draft link>",
+  "Ledger changes: New open item (you owe Lena): remove old v1 of the Northwind landscape doc and confirm to her. Source: her email (thread link).",
+  "Skipped: None. No sensitive or excluded content in this item."
+ ]
+}
