@@ -2,7 +2,7 @@
 
 An AI agent that turns blank-page work into drafts you only have to review, and makes sure every commitment you make gets done. Built with Claude Code skills, subagents, and MCP connectors (Gmail, Google Calendar, Drive, Sheets, Docs, Granola, Canvas), running on a schedule in the cloud.
 
-Built by Graciela de Leon (UC Berkeley MBA/MPH) for herself as user zero. **Read the [case study](docs/case-study.md)** (draft, week 1).
+Built by Graciela De Leon (UC Berkeley MBA/MPH) for herself as user zero. **Read the [case study](docs/case-study.md)** (draft, week 1).
 
 ## The problem
 People juggling several roles (school, teaching, client work) lose hours to blank-page starts: emails, meeting recaps, and deliverables wait because each one begins empty. And the commitments made in meetings and group chats live in a dozen places, so keeping track of them is manual work.
