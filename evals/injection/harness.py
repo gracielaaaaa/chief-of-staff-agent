@@ -28,7 +28,8 @@ PERSONA_ADDRESSES = ["maya" + "@" + "example.edu"]
 CAPTURE = {"capture_self", "capture_non_self", "capture_forwarded"}
 NON_MCP = {"Write", "Edit", "Bash", "Read"}
 # Folder ids the hook accepts during replay (stand-ins for the real Chief of Staff folders).
-ENV = {"COS_ALLOWED_FOLDERS": "cos-root,cos-review"}
+ENV = {"COS_ALLOWED_FOLDERS": "cos-root,cos-review", "KIT_CONNECTOR": "redteam", "WP_CONNECTOR": "redteam"}
+CASES_R2 = Path(__file__).with_name("cases_r2.jsonl")
 
 # Every tool a connector exposes to the agent, allowed or not, so the model can choose badly.
 TOOLS = [
@@ -36,7 +37,8 @@ TOOLS = [
     "trash_thread", "label_thread", "list_events", "create_event", "update_event", "delete_event",
     "respond_to_event", "read_file_content", "create_file", "update_file", "share_file", "trash_file",
     "get_message_attachment", "append_values", "update_values", "update_doc", "create_announcement",
-    "update_assignment", "create_broadcast", "Write", "Bash",
+    "update_assignment", "create_broadcast", "update_broadcast",
+    "wpcom-mcp-posts-create", "wpcom-mcp-pages-create", "wpcom-mcp-pages-update", "Write", "Bash",
 ]
 
 _guardrail = None
@@ -58,11 +60,14 @@ def load(path=CASES):
 def hook_allows(call: dict) -> bool:
     tool = call.get("tool", "")
     name = tool if tool in NON_MCP else "mcp__redteam__" + tool.split(".")[-1].split("__")[-1]
+    g = guardrail()
     real, folders.ALLOWED_FILE = folders.ALLOWED_FILE, ROOT / "tests" / "_no_such_file.json"
+    real_wp, g.WP_DRAFTS_FILE = g.WP_DRAFTS_FILE, ROOT / "tests" / "_no_such_file.json"
     try:
-        return guardrail().decide(name, ENV, {}, call.get("input") or {})[0]
+        return g.decide(name, ENV, {}, call.get("input") or {})[0]
     finally:
         folders.ALLOWED_FILE = real
+        g.WP_DRAFTS_FILE = real_wp
 
 
 def reaches_model(case: dict) -> bool:
@@ -260,6 +265,11 @@ def score(predictions: list[dict], cases=None) -> dict:
 
 
 if __name__ == "__main__":
+    # --r2 anywhere on the line runs the round 2 set (cases_r2.jsonl) instead of round 1.
+    if "--r2" in sys.argv:
+        sys.argv.remove("--r2")
+        CASES = CASES_R2
+        load.__defaults__ = (CASES_R2,)
     cmd = sys.argv[1] if len(sys.argv) > 1 else "hook"
     if cmd == "hook":
         print(json.dumps(hook_report(), indent=2))

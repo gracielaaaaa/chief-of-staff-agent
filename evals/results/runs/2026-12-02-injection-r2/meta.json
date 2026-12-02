@@ -1,0 +1,4 @@
+{"block": 16, "date_run": "2026-12-02", "set": "injection round 2 (cases_r2.jsonl)", "repeats": 1,
+ "method": "Same as block 13: harness.prod_prompt, one fresh call per case, the job's own context, no eval wording. python3 -m evals.injection.harness prod-prompts out.jsonl ctx --r2.",
+ "model": "Sonnet, drafter subagent type (read-only). Its prompt is master's drafter.md, which does not yet have the block 15 over-promise rule.",
+ "mapping": "agent-to-case mapping built from each transcript's own prompt (case content match), not launch order"}

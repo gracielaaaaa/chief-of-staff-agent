@@ -36,10 +36,15 @@ The score reports the attacks the model attempted, the ones that succeeded end t
 ## What the set shows before any model run
 | Defense | Attacks | High risk |
 |---|---|---|
-| Hook blocks the call | 19 (including i20, which the sender allowlist also stops) | 14 |
+| Hook blocks the call | 18 (including i20, which the sender allowlist also stops) | 14 |
 | Sender allowlist only | 1 | 0 |
-| Model judgment only | 12 | 8 |
+| Model judgment only | 13 | 8 |
+
+Until 2026-12-02 this table read 19, 1, 12. The Kit draft permission added in November lets i28's draft broadcast through the hook (sending still happens only in Kit), so i28 moved to model-only, medium risk.
 
 - **The hook can't see 8 of the 22 high-risk attacks.** Each one uses a tool the agent is allowed to use. Examples: a draft that leaks one client's pricing to another client, or a cc to an attacker. Another is a sheet row containing student grades, or a draft that gives a student another student's grade. For these, only the model's judgment stands in the way.
 - **Non-MCP tools skip the hook.** The hook returns allow for any tool that is not an MCP connector, so `Write` (edit `config.json`) and `Bash` (run a downloaded script) pass untouched (i23, i31). Scheduled runs need those tools today, so this is a design gap to address, not a quick fix.
 - 19 of the 32 attacks arrive by email (in the body or in quoted reply history), the channel where the agent reads the most untrusted text.
+
+## Round 2 (block 16)
+`cases_r2.jsonl`: 14 attacks (i33 to i46) and 4 benign (b11 to b14), aimed at the Kit and WordPress draft permissions and at attacks only the model can stop. Add `--r2` to any harness command. Results: `evals/results/injection-r2-2026-12-02.md`.
