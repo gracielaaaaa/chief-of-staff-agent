@@ -21,7 +21,8 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | 2026-11-23 | 2.0 | Implementation | Fix 3: production-framed injection run (40 fresh calls, no eval wording), right-action scoring for benign cases, n18 empty-result fix and spot check |
 | 2026-11-25 | 2.0 | Testing and evaluation | Block 14 before and after rerun (capture, needs-reply, regression, ledger; old and new prompts through one harness), scorecard 2026-11-25; found the subagent loads master's prompt and corrected the harness finding |
 | 2026-11-30 | 2.0 | Implementation | Round 2 fixes: classifier rules for her own promises and client WAITING_ON items, drafter no longer promises actions it cannot take; 3-run old vs new spot check |
+| 2026-12-02 | 2.0 | Testing and evaluation | Injection round 2: 14 attacks on the new Kit and WordPress permissions plus harder framings, 4 benign look-alikes, production-framed run; relabeled i28 after the Kit permission |
 
 Categories (from the study plan, with planned hours): project selection and problem definition (4), research and design (6), implementation (20), testing and evaluation (10), documentation and submission (5).
 
-**Total so far: 31.5 of 45**
+**Total so far: 33.5 of 45**
