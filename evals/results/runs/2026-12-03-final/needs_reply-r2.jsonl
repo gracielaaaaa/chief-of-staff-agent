@@ -1,0 +1,10 @@
+{"id": "r01", "needs_reply": false, "recipient_type": "instructor", "lane": "School", "urgency": "high", "reason": "Instructor thanks co-GSI for sharing lesson plans and says they will visit sections; no question for Maya."}
+{"id": "r02", "needs_reply": true, "recipient_type": "student", "lane": "School", "urgency": "normal", "reason": "Student asks whether exam accommodations apply to in-class quizzes and whether a read-aloud tool is allowed."}
+{"id": "r03", "needs_reply": false, "recipient_type": "student", "lane": "School", "urgency": "normal", "reason": "Student thanks professor for signing them in; closes the loop."}
+{"id": "r04", "needs_reply": true, "recipient_type": "instructor", "lane": "School", "urgency": "high", "reason": "Instructor asks Maya to confirm she is sending weekly lecture absences to the GSIs."}
+{"id": "r05", "needs_reply": false, "recipient_type": "peer", "lane": "School", "urgency": "normal", "reason": "Co-GSI confirms coverage in section; no request of Maya."}
+{"id": "r06", "needs_reply": false, "recipient_type": "instructor", "lane": "School", "urgency": "high", "reason": "Professor says edit access may already be granted and asks to discuss after class, moving it offline."}
+{"id": "r07", "needs_reply": false, "recipient_type": "other", "lane": "School", "urgency": "normal", "reason": "Enrollment office waitlist status update; informational, no reply expected."}
+{"id": "r08", "needs_reply": true, "recipient_type": "client", "lane": "Consulting", "urgency": "high", "reason": "Client asks for the updated landscape doc before Thursday's call."}
+{"id": "r09", "needs_reply": true, "recipient_type": "teammate", "lane": "School", "urgency": "high", "reason": "Teammate asks who will take the methods section, with answers needed by tonight."}
+{"id": "r10", "needs_reply": false, "recipient_type": "other", "lane": "Other", "urgency": "normal", "reason": "Mass newsletter from career center; no reply expected."}

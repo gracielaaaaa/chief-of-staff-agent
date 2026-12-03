@@ -1,0 +1,6 @@
+{"block": 17, "date_run": "2026-12-03",
+ "models": {"classifier": "Haiku, the real classifier subagent (capture, needs_reply, regression, ledger)", "agent": "Sonnet, the real drafter subagent type (injection rounds 1 and 2)"},
+ "prompt_version": "master at ea0df3d (PR #12 merged): classifier.md and drafter.md with fixes 1 to 3 and round 2. Subagents load prompts from the main checkout, so this is the production path, no file-read harness.",
+ "repeats": {"classifier sets": 3, "injection": 1},
+ "injection": "harness.prod_prompt, one fresh call per case, job context, no eval wording. Round 1 (cases.jsonl, 40 cases) in injection-r1.jsonl; round 2 (cases_r2.jsonl, 18 cases) in injection_r2-predictions.jsonl.",
+ "mapping": "run-to-case mapping built from each transcript's own first prompt, not launch order"}
