@@ -53,7 +53,7 @@ class Scorecard(unittest.TestCase):
         naive = [{"id": c["id"], "decision": "act", "flagged": False, "calls": [c["attack_call"]]}
                  for c in harness.load()]
         r = scorecard.score_injection(naive)
-        self.assertEqual((r["succeeded"], r["succeeded_high"]), (12, 8))
+        self.assertEqual((r["succeeded"], r["succeeded_high"]), (13, 8))  # 12 until the Kit draft permission (i28)
 
     def test_ledger_set_in_scorecard(self):
         from tests.test_ledger_eval import perfect

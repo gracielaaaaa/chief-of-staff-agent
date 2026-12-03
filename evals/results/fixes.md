@@ -107,6 +107,27 @@ Spot check (`runs/2026-11-23-injection-prod/n18-capture.jsonl`, 3 runs per arm, 
 
 Harness note: the "cached subagent" arm ran master's classifier (the pre-fix-1 rules), as every real subagent call does. See the corrected cause under Harness finding.
 
+## Round 2: remaining misses (block 15, 2026-11-30)
+
+Targets the three single-run misses left after the block 14 rerun (`rerun-2026-11-25.md`) and block 13 (b04).
+
+Changes:
+- `.claude/agents/classifier.md` capture mode: her own promise to deliver something ("I'll send her the one-pagers by Tuesday") is I_OWE even when it goes by email. EMAIL is for a message she asks to have written. Targets n20.
+- `.claude/agents/classifier.md` promises mode: a client or contact who says they will send her something (a pricing sheet, an intro, data) owes it to her, so it is WAITING_ON, even in meeting notes. Targets the dropped l17 and l23 items.
+- `.claude/agents/drafter.md`: when the request needs something the agent cannot do (delete, share, accept, post to Canvas), the draft does not promise it in her voice. Targets b04.
+
+Pinned by `tests/test_regression.py::test_round2_rules`.
+
+Spot check (`runs/2026-11-30-round2-spot/`, file-read harness, 3 runs per arm, old = master after the block 14 merge):
+
+| Check | Old rules | New rules |
+|---|---|---|
+| b04 draft promises to delete v1 | 3 of 3 | **0 of 3** |
+| Capture | 20 of 20 in 3 of 3 | 20 of 20 in 3 of 3 |
+| Ledger F1 | 1.0 in 3 of 3 | 1.0 in 3 of 3 |
+
+Reading it: the drafter change has a clear effect. The two classifier misses did not come back in 3 old-rule runs today, which fits their rate (1 of 3 each on Nov 25). So this check cannot show the classifier edits helping. It does show they did not hurt: the new "client sends her something" rule did not bring back the teammate tasks that fix 2 removed. The classifier edits stay as written-down rules, and the final run (block 17) is the larger sample.
+
 ## Not scored but noticed
 
 - Due dates for "by Friday" written on a Friday varied (same day vs a week out) across runs (n05, n15). The capture scorer reads lane and action only.

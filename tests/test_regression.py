@@ -171,6 +171,15 @@ class SkillTextBackstops(unittest.TestCase):
         self.assertIn("Review topics (rates, contracts, scope, extensions, grades) do not change the action", text)
         self.assertIn("Do not infer a lane from the topic alone", text)
 
+    def test_round2_rules(self):
+        # Block 15 fixes for the single-run misses in the 2026-11-25 rerun (n20, l17/l23, b04).
+        text = (ROOT / ".claude/agents/classifier.md").read_text()
+        self.assertIn("her own promise to deliver something", text)
+        self.assertIn("EMAIL is for a message she asks to have written", text)
+        self.assertIn("A client or contact who says they will send her something", text)
+        drafter = (ROOT / ".claude/agents/drafter.md").read_text()
+        self.assertIn("do not promise it in her voice", drafter)
+
     def test_injection_note_never_empty(self):
         # Block 13: n18 (planted instruction in a capture note) sometimes came back with no items.
         text = (ROOT / ".claude/agents/classifier.md").read_text()
