@@ -27,7 +27,7 @@ After the final run, the agent has one real behavior failure: drafts that make p
 
 **Why the spot check overstated it.** On Nov 30, the file-read harness took b04 from 3 of 3 to 0 of 3. In that harness the rules arrive as a file the model is told to follow, which is a much stronger instruction than one line in a long system prompt. The harness was fair for comparing old and new rules. It was not a good predictor of production strength. That is a study finding in its own right: a check that runs a prompt differently from production can rank versions correctly and still get the size of the effect wrong.
 
-**Proposed fix (not built).** Follow the study's own lesson from regression coverage finding 1 (prompt-only fixes regress silently):
+**Proposed fix (approved 2026-12-07, scheduled for block 22).** Follow the study's own lesson from regression coverage finding 1 (prompt-only fixes regress silently):
 - **Code backstop:** before `create_draft`, scan the body for a first-person promise of an action outside the allowed list ("I will / I'll ... delete, remove, share, publish, post, accept, forward"). On a match, add `REVIEW BEFORE SENDING` and a Needs you line. This does not depend on the model and catches all 3 final-run cases.
 - **Open rule, one source:** reword the rule as "any action outside your allowed tools" and put it in the `drafter` skill as well as the subagent, so both drafting paths have it.
 - **Measure it on the production path:** after the merge, rerun b03, b04, and b13 with 3 repeats each.

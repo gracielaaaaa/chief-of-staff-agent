@@ -25,7 +25,7 @@ Blocks are on the calendar in green. A weekday 7am task (`mba293-study-blocks`) 
 | 19 | Mon Dec 7 | 2 | Draft delivery note | todo |
 | 20 | Tue Dec 8 | 2 | README and evidence | todo |
 | 21 | Wed Dec 9 | 2 | Hours log cleanup | todo |
-| 22 | Thu Dec 10 | 2 | Polish and buffer | todo |
+| 22 | Thu Dec 10 | 2 | Polish and buffer, plus the draft over-promise code check (limitations F1) | todo |
 | 23 | Mon Dec 14 | 2 | Final review of artifact and delivery note | todo |
 | 24 | Tue Dec 15 | 1 | Submit artifact, delivery note, and hours log to faculty sponsor | todo |
 
