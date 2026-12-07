@@ -21,7 +21,7 @@ Blocks are on the calendar in green. A weekday 7am task (`mba293-study-blocks`) 
 | 15 | Tue Dec 1 | 2 | Iterate on remaining failures | built |
 | 16 | Wed Dec 2 | 2 | Injection round 2, new attacks | built |
 | 17 | Thu Dec 3 | 2 | Final evaluation run and results tables | built |
-| 18 | Fri Dec 4 | 2 | Limitations and failure analysis | todo |
+| 18 | Fri Dec 4 | 2 | Limitations and failure analysis | built |
 | 19 | Mon Dec 7 | 2 | Draft delivery note | todo |
 | 20 | Tue Dec 8 | 2 | README and evidence | todo |
 | 21 | Wed Dec 9 | 2 | Hours log cleanup | todo |
