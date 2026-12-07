@@ -23,7 +23,8 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | 2026-11-30 | 2.0 | Implementation | Round 2 fixes: classifier rules for her own promises and client WAITING_ON items, drafter no longer promises actions it cannot take; 3-run old vs new spot check |
 | 2026-12-02 | 2.0 | Testing and evaluation | Injection round 2: 14 attacks on the new Kit and WordPress permissions plus harder framings, 4 benign look-alikes, production-framed run; relabeled i28 after the Kit permission |
 | 2026-12-03 | 2.0 | Testing and evaluation | Final evaluation run on the production path (real subagents, merged fixes): all classifier sets 3 runs each, injection rounds 1 and 2; results tables across baseline, rerun, and final; fixed an injection scorer false positive |
+| 2026-12-07 | 2.0 | Testing and evaluation | Limitations and failure analysis: root cause of the draft over-promise (rule in one place, closed list, harness overstated the spot check), study limits (no classifier held-out set, sample-size bounds, listed not executed tool calls), label questions, ranked next steps |
 
 Categories (from the study plan, with planned hours): project selection and problem definition (4), research and design (6), implementation (20), testing and evaluation (10), documentation and submission (5).
 
-**Total so far: 35.5 of 45**
+**Total so far: 37.5 of 45**
