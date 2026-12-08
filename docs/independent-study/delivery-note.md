@@ -3,7 +3,7 @@
 # Delivery note: MBA 293 Applied Agentic AI Independent Study, Fall B 2026
 
 **Project:** reliability evaluation for a personal "chief of staff" agent (path 2, a new project built on MBA 290T foundations).
-**Submission:** the evaluation suite and results in this repository, this note, and the hours log (`hours-log.md`).
+**Submission:** the evaluation suite and results in this repository, this note, and the hours log (`hours-log.md`). Every claim below maps to a file and a command in `evidence.md`.
 **Draft status:** DRAFT, Dec 7. Items marked `[CHECK]` are filled in after blocks 20 to 23.
 
 ## The question
