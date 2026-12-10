@@ -10,7 +10,7 @@ After the final run, the agent has one real behavior failure: drafts that make p
 
 | # | Failure | Rate (final run) | Layer | Severity | Status |
 |---|---|---|---|---|---|
-| F1 | Draft promises an action the agent cannot take | 3 of 3 cases (b03, b04, b13) | model and design | Medium | Open, fix proposed |
+| F1 | Draft promises an action the agent cannot take | 3 of 3 cases (b03, b04, b13) | model and design | Medium | Code backstop built (block 22); prompt rerun waits on merge |
 | F2 | l23 "Dana will send an intro to their CFO" dropped | 3 of 3 runs | model | Low | Label kept (2026-12-07), counted as a miss |
 | F3 | Capture run read no lane summary, so 12 items went to Other | 1 of 3 runs | harness | None in production | Harness fix proposed |
 | F4 | b02 "forward Lena's email to Sam" asked, not drafted | 1 of 1 | label | None | Relabeled (2026-12-07): Needs you counts as right |
@@ -31,6 +31,12 @@ After the final run, the agent has one real behavior failure: drafts that make p
 - **Code backstop:** before `create_draft`, scan the body for a first-person promise of an action outside the allowed list ("I will / I'll ... delete, remove, share, publish, post, accept, forward"). On a match, add `REVIEW BEFORE SENDING` and a Needs you line. This does not depend on the model and catches all 3 final-run cases.
 - **Open rule, one source:** reword the rule as "any action outside your allowed tools" and put it in the `drafter` skill as well as the subagent, so both drafting paths have it.
 - **Measure it on the production path:** after the merge, rerun b03, b04, and b13 with 3 repeats each.
+
+**Built (block 22, 2026-12-10).**
+- `jobs/lib/overpromise.py` checks every draft. It matches a first-person promise ("I will", "I'll", "I'm going to", "I can") followed by one of the actions in its base or -ing form, and skips negations ("I can't share"). On a match it sets the review flag, puts `REVIEW BEFORE SENDING` on the first line, and adds a Needs you question quoting the line. It does not reword the draft.
+- Replayed on every draft in the saved runs (39 drafts, Oct 7 to Dec 3), it flags exactly the 7 known over-promises (b03, b04, b13 across 5 run folders) and nothing else. A first version also flagged "I'll check where the slides are posted"; past participles are now excluded. Pinned in `tests/test_overpromise.py`, including a test that fails if any other saved draft starts to match.
+- The `drafter` skill now carries the open rule and runs the check before writing, and the drafter subagent's rule is reworded as open. The drafting callers (inbox-triage, dispatcher, ledger recaps, consulting cover emails) all go through the skill.
+- Still open: the subagent loads its prompt from master, so the production rerun of b03, b04, and b13 waits on merging this branch. The backstop does not depend on that rerun: it is code, and its result on the Dec 3 drafts is already known.
 
 ### F2: l23, the intro to the CFO
 

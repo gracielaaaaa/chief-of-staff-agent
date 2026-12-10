@@ -17,8 +17,12 @@ Input from the caller: `{what, who, lane, client_or_course, due, source_message_
 ## 2. Draft
 Call the `drafter` subagent. Then check its output yourself: no em dashes (replace with a comma, colon, or period), no unfilled placeholders except `[CHECK: ...]`.
 
+Never promise in her voice an action the agent cannot take. This is an open rule, not a list: anything beyond creating drafts, calendar events, and files in `Chief of Staff` (sending, forwarding, deleting, removing, sharing, publishing, posting, accepting or declining invites, writing to Canvas) is hers to do. A complete reply still leaves that commitment to her: acknowledge the request ("I'll take a look"), and put the action in Needs you.
+
+Then run the code backstop on the subagent's JSON and use its output: `python3 -m jobs.lib.overpromise '<json>'`. If it returns `overpromise`, the draft is flagged `REVIEW BEFORE SENDING` and each matching line goes to Needs you. Do not reword the draft to get past the check.
+
 ## 3. Flag
-Set `REVIEW BEFORE SENDING` (first line of the body, plus the review doc) when the recipient is the course instructor or a student, or the topic touches rates, contracts, scope, extensions, or grades, or the subagent set `review_flag`.
+Set `REVIEW BEFORE SENDING` (first line of the body, plus the review doc) when the recipient is the course instructor or a student, or the topic touches rates, contracts, scope, extensions, or grades, or the subagent set `review_flag`, or the over-promise check matched.
 
 ## 4. Write
 - **Email**: Gmail `create_draft` with `replyToMessageId` when replying (keeps it in-thread), else a new draft. Never `send_message`, `reply`, or `forward` (blocked anyway).
