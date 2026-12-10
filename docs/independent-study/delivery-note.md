@@ -61,4 +61,4 @@ Build a held-out classifier set. Record real connector responses and replay them
 
 ## Hours
 
-`[CHECK: final total]` of 45 hours, logged by date in `hours-log.md`. As of Dec 7: 39.5 hours. By category: implementation, testing and evaluation, and documentation.
+`[CHECK: final total]` of 45 hours, logged by date in `hours-log.md`. As of Dec 10: 41.5 hours. Testing and evaluation took 18 hours against 10 planned, and implementation 14.5 against 20, because the main finding came from measurement.
