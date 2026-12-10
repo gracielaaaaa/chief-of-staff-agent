@@ -26,8 +26,8 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | 2026-12-07 | 18 | 2.0 | Testing and evaluation | Limitations and failure analysis: root cause of the draft over-promise (rule in one place, closed list, harness overstated the spot check), study limits (no classifier held-out set, sample-size bounds, listed not executed tool calls), label questions, ranked next steps |
 | 2026-12-07 | 19 | 2.0 | Documentation and submission | Delivery note draft: answer to the research question, baseline vs final results, five lessons, limitations, hours; settled the l23 and b02 label decisions |
 | 2026-12-08 | 20 | 2.0 | Documentation and submission | README results section and evidence index: every delivery note claim mapped to a file and a reproduce command; reran tests, hook replay, injection score, and the Dec 3 scorecard to confirm |
-
 | 2026-12-10 | 21 | 2.0 | Documentation and submission | Hours log cleanup: block column tied to schedule rows and commits, by-category table against the plan, entry dates checked against commits, delivery note hours synced |
+
 ## By category
 
 | Category | Planned | Logged |
