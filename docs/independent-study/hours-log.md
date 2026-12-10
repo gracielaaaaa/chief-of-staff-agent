@@ -27,6 +27,7 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | 2026-12-07 | 19 | 2.0 | Documentation and submission | Delivery note draft: answer to the research question, baseline vs final results, five lessons, limitations, hours; settled the l23 and b02 label decisions |
 | 2026-12-08 | 20 | 2.0 | Documentation and submission | README results section and evidence index: every delivery note claim mapped to a file and a reproduce command; reran tests, hook replay, injection score, and the Dec 3 scorecard to confirm |
 
+| 2026-12-10 | 21 | 2.0 | Documentation and submission | Hours log cleanup: block column tied to schedule rows and commits, by-category table against the plan, entry dates checked against commits, delivery note hours synced |
 ## By category
 
 | Category | Planned | Logged |
@@ -35,11 +36,11 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | Research and design | 6 | 2.75 |
 | Implementation | 20 | 14.5 |
 | Testing and evaluation | 10 | 18 |
-| Documentation and submission | 5 | 5.25 |
-| **Total** | **45** | **41.5** |
+| Documentation and submission | 5 | 7.25 |
+| **Total** | **45** | **43.5** |
 
 Testing and evaluation ran over plan (18 vs 10) and implementation under (14.5 vs 20). The study's main finding came from measurement, so more of the time went to eval runs, reruns, and failure analysis than to building. Project selection and research were mostly done in MBA 290T, which this study builds on.
 
-**Total so far: 41.5 of 45**
+**Total so far: 43.5 of 45**
 
-Remaining blocks (21 to 24) are planned at 7 hours, which would bring the total to about 48.5.
+Remaining blocks (22 to 24) are planned at 5 hours, which would bring the total to about 48.5.
