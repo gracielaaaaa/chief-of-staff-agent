@@ -4,7 +4,7 @@ Blocks are on the calendar in green. A weekday 7am task (`mba293-study-blocks`) 
 
 | # | Suggested date | Hours | Work | Status |
 |---|---|---|---|---|
-| 1 | Wed Nov 4 | 0.5 | Review and send project description to faculty sponsor | todo |
+| 1 | Wed Nov 4 | 0.5 | Review and send project description to faculty sponsor | done |
 | 2 | Fri Nov 6 | 2 | Regression set, convert issues 1 to 14 into synthetic cases | built |
 | 3 | Mon Nov 9 | 1 | Review and send implementation plan | done |
 | 4 | Tue Nov 10 | 2 | Regression set, convert issues 15 to 28 | built |
@@ -20,12 +20,12 @@ Blocks are on the calendar in green. A weekday 7am task (`mba293-study-blocks`) 
 | 14 | Mon Nov 30 | 2 | Rerun scorecard, before and after | built |
 | 15 | Tue Dec 1 | 2 | Iterate on remaining failures | built |
 | 16 | Wed Dec 2 | 2 | Injection round 2, new attacks | built |
-| 17 | Thu Dec 3 | 2 | Final evaluation run and results tables | todo |
-| 18 | Fri Dec 4 | 2 | Limitations and failure analysis | todo |
-| 19 | Mon Dec 7 | 2 | Draft delivery note | todo |
-| 20 | Tue Dec 8 | 2 | README and evidence | todo |
-| 21 | Wed Dec 9 | 2 | Hours log cleanup | todo |
-| 22 | Thu Dec 10 | 2 | Polish and buffer | todo |
+| 17 | Thu Dec 3 | 2 | Final evaluation run and results tables | built |
+| 18 | Fri Dec 4 | 2 | Limitations and failure analysis | built |
+| 19 | Mon Dec 7 | 2 | Draft delivery note | built |
+| 20 | Tue Dec 8 | 2 | README and evidence | built |
+| 21 | Wed Dec 9 | 2 | Hours log cleanup | built |
+| 22 | Thu Dec 10 | 2 | Polish and buffer, plus the draft over-promise code check (limitations F1) | built |
 | 23 | Mon Dec 14 | 2 | Final review of artifact and delivery note | todo |
 | 24 | Tue Dec 15 | 1 | Submit artifact, delivery note, and hours log to faculty sponsor | todo |
 

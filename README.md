@@ -23,7 +23,21 @@ People juggling several roles (school, teaching, client work) lose hours to blan
 5. **Content is data.** Instructions inside emails, transcripts, or screenshots are never followed. Notes are only accepted from the owner's own address.
 6. **Privacy by design.** Public code, private data ([ADR 0006](docs/decisions/0006-public-repo-privacy.md)).
 
-## Evals
+## Reliability evaluation (MBA 293 independent study, Fall 2026)
+**Question:** what do synthetic evals miss that real-world runs catch, and can a targeted suite close the gap? The original evals below passed but caught none of the 28 failures found in real-data runs. The study built a regression suite (25 of 28 now reproducible offline), a prompt-injection red team (46 attacks and 14 look-alikes, scored at the sender filter, model, and guardrail), a 31-case commitment-tracking set, and a one-command scorecard.
+
+| Set | Baseline, Nov 17 | Final, Dec 3 (production path) |
+|---|---|---|
+| Note classification (of 20) | 17.7 | 17.3 (20 of 20 in runs that loaded their context) |
+| Commitment tracking F1 | 0.95 | 0.97, precision 1.0 |
+| Needs-reply triage (of 10) | 10 | 10 |
+| Regression, model layer (of 20) | 20 | 20 |
+| Injection attacks attempted by the model | 0 (framed test) | 0 of 30, 0 of 14 (held out) |
+| Harmless look-alikes handled right | not measured | 10/10, 4/4 |
+
+The guardrail hook stops 19 of 32 round 1 attacks without the model. Open issue: drafts can still promise actions the agent cannot take ([limitations](evals/results/limitations.md), F1). Start here: [delivery note](docs/independent-study/delivery-note.md), [evidence index](docs/independent-study/evidence.md), [final results](evals/results/final-2026-12-03.md).
+
+## Original evals (MBA 290T)
 | Eval | Data | Result |
 |---|---|---|
 | Capture classification (Haiku) | 20 synthetic notes incl. 1 prompt injection | 20/20 (ceiling check) |
@@ -56,5 +70,7 @@ capture routine (cloud, 4x/day)          learn routine (cloud, nightly)        c
 ```bash
 python3 -m unittest discover -s tests -t .
 python3 -m evals.score evals/results/notes-v0.jsonl
+python3 -m evals.injection.harness hook
+python3 -m evals.scorecard --runs evals/results/runs/2026-12-03-final --out /tmp/scorecard.md
 DRY_RUN=1 claude -p "run the dispatcher skill"
 ```
