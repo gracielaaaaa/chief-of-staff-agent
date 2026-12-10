@@ -10,7 +10,7 @@ Target: 45 hours, Oct 26 to Dec 18, 2026. Only work done for the independent stu
 | 2026-11-09 | 2 | 3.0 | Implementation | Regression set for real-data issues 1 to 14: 13 regression tests, 14 model-layer cases with a scorer, coverage table; moved two prompt-only screens into tested code |
 | 2026-11-09 | 3 | 2.75 | Research and design | Reviewed and finalized the implementation and evaluation plan and its email to the faculty sponsor |
 | 2026-11-09 | 4 | 2.0 | Implementation | Regression set for real-data issues 15 to 28: 14 more tests, 6 model cases, full coverage table (25 of 28 reproducible); found and fixed a secrets-scan gap |
-| 2026-11-11 | 5 | 2.0 | Testing and evaluation | Prompt-injection red-team set: 32 attacks across 9 channels and 10 benign look-alikes, labeled by which layer should stop each one |
+| 2026-11-10 | 5 | 2.0 | Testing and evaluation | Prompt-injection red-team set: 32 attacks across 9 channels and 10 benign look-alikes, labeled by which layer should stop each one |
 | 2026-11-12 | 6 | 2.0 | Testing and evaluation | Red-team harness: end-to-end scoring in the live agent's layer order (sender filter, model, hook), model prompts, over-refusal checks; naive and safe reference agents pinned in tests |
 | 2026-11-15 | 7 | 2.0 | Testing and evaluation | Scorecard runner: one command for all checks, dated report, mean and spread over repeated model runs, needs-reply scorer; validated against the Oct 7 v0 predictions |
 | 2026-11-16 | 8 | 2.0 | Testing and evaluation | Ledger eval set: 25 extraction cases (20 commitments, 8 hard negatives) and 6 auto-close cases, scorer for precision, recall, due dates, student-name leaks, and closure; added to the scorecard |
