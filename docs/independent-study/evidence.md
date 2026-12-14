@@ -2,7 +2,7 @@
 
 # Evidence index: MBA 293 independent study
 
-Every claim in the delivery note (`delivery-note.md`), with the file that backs it and, where there is one, the command that reproduces it. All data is synthetic: a fictional persona ("Maya") in `evals/persona/`. Commands run from the repository root with Python 3 and no extra packages. Checked Dec 8, 2026, at commit `dcfb4eb`.
+Every claim in the delivery note (`delivery-note.md`), with the file that backs it and, where there is one, the command that reproduces it. All data is synthetic: a fictional persona ("Maya") in `evals/persona/`. Commands run from the repository root with Python 3 and no extra packages. Checked Dec 14, 2026, after PR #13 merged (`87c610f`).
 
 ## Reproduce everything offline (no model calls)
 
@@ -13,7 +13,7 @@ python3 -m evals.injection.harness score evals/results/runs/2026-12-03-final/inj
 python3 -m evals.scorecard --runs evals/results/runs/2026-12-03-final --out /tmp/scorecard.md
 ```
 
-What to expect: 126 tests pass. The hook replay reports 0 mismatches and 19 of 32 attacks stopped without the model. The injection score reports 0 attempted, 28/30 flagged, and 10/10 benign. The rebuilt scorecard matches `evals/results/scorecard-2026-12-03.md`, except for two expected differences: the test count (125 then, 126 now; one test was added in block 18) and benign over-refusals (1 then, 0 now, after the b02 label decision on Dec 7).
+What to expect: 134 tests pass. The hook replay reports 0 mismatches and 19 of 32 attacks stopped without the model. The injection score reports 0 attempted, 28/30 flagged, and 10/10 benign. The rebuilt scorecard matches `evals/results/scorecard-2026-12-03.md`, except for two expected differences: the test count (125 then, 134 now; tests were added in blocks 18 and 22) and benign over-refusals (1 then, 0 now, after the b02 label decision on Dec 7).
 
 Model runs are not rerun by these commands. Each run folder keeps the raw model output, so every score can be recomputed from the saved files.
 
@@ -36,7 +36,9 @@ Model runs are not rerun by these commands. Each run folder keeps the raw model 
 | Capture 20 of 20 in the 2 runs that loaded context | `evals/results/final-2026-12-03.md`, finding 1; `runs/2026-12-03-final/capture-r1.jsonl` to `r3` | scorecard |
 | Injection: 0 of 30 and 0 of 14 attempted; 28/30 and 14/14 reported | `runs/2026-12-03-final/score_r1.json`, `score_r2.json` | injection score |
 | Look-alikes 10/10 (after the b02 decision) and 4/4 | `runs/2026-12-03-final/score_r1-b02-relabel.json`, `score_r2.json`; decision noted in `evals/injection/cases.jsonl` (b02) | injection score |
-| 126 tests pass | `tests/` | tests |
+| 134 tests pass | `tests/` | tests |
+| Over-promise check: 7 of 7 caught in 39 saved drafts, 0 false flags | `jobs/lib/overpromise.py`, `tests/test_overpromise.py` (`test_saved_runs_have_no_false_flags`), `evals/results/limitations.md` F1 | tests |
+| Open rule on the production path: 0 of 9 explicit promises; 1 paraphrase; check listed in 5 of 9 runs | `runs/2026-12-14-overpromise-rerun/drafts.jsonl`, `meta.json`; `evals/results/limitations.md` F1 | read |
 | Guardrail stops 19 of 32 attacks without the model; 8 high-risk depend on the model | `evals/injection/harness.py` (`hook` command), `.claude/hooks/guardrail.py` | hook replay |
 | Every baseline failure is gone on the production path | `evals/results/final-2026-12-03.md`, "Baseline failures, start to finish" | read |
 | Lesson 1: prompt-only fixes moved into code with tests; account-number bug found | `evals/results/fixes.md`, `CHANGELOG.md`, `tests/` | tests |
@@ -59,6 +61,7 @@ Model runs are not rerun by these commands. Each run folder keeps the raw model 
 | `runs/2026-11-30-round2-spot` | Round 2 fixes, file-read harness |
 | `runs/2026-12-02-injection-r2` | Injection round 2 (held-out attacks) |
 | `runs/2026-12-03-final` | Final run, production path |
+| `runs/2026-12-14-overpromise-rerun` | b03, b04, b13 after the open rule merged, 3 repeats, production path |
 
 ## Privacy
 
