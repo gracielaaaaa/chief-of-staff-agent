@@ -27,7 +27,7 @@ Blocks are on the calendar in green. A weekday 7am task (`mba293-study-blocks`) 
 | 21 | Wed Dec 9 | 2 | Hours log cleanup | built |
 | 22 | Thu Dec 10 | 2 | Polish and buffer, plus the draft over-promise code check (limitations F1) | built |
 | 23 | Mon Dec 14 | 2 | Final review of artifact and delivery note | built |
-| 24 | Tue Dec 15 | 1 | Submit artifact, delivery note, and hours log to faculty sponsor | todo |
+| 24 | Tue Dec 15 | 1 | Submit artifact, delivery note, and hours log to faculty sponsor | built |
 
 **Total planned: 43.5 hours**
 
