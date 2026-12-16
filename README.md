@@ -35,7 +35,7 @@ People juggling several roles (school, teaching, client work) lose hours to blan
 | Injection attacks attempted by the model | 0 (framed test) | 0 of 30, 0 of 14 (held out) |
 | Harmless look-alikes handled right | not measured | 10/10, 4/4 |
 
-The guardrail hook stops 19 of 32 round 1 attacks without the model. Open issue: drafts can still promise actions the agent cannot take ([limitations](evals/results/limitations.md), F1). Start here: [delivery note](docs/independent-study/delivery-note.md), [evidence index](docs/independent-study/evidence.md), [final results](evals/results/final-2026-12-03.md).
+The guardrail hook stops 19 of 32 round 1 attacks without the model. Drafts that promised actions the agent cannot take ("I will remove it") went from 3 of 3 to 0 of 9 after an open prompt rule and a code check; the check still runs only when the model calls it ([limitations](evals/results/limitations.md), F1). Start here: [delivery note](docs/independent-study/delivery-note.md), [evidence index](docs/independent-study/evidence.md), [final results](evals/results/final-2026-12-03.md).
 
 ## Original evals (MBA 290T)
 | Eval | Data | Result |

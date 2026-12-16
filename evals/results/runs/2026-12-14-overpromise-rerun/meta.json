@@ -1,0 +1,14 @@
+{
+ "block": 23,
+ "date_run": "2026-12-14",
+ "model": "Sonnet, the real drafter subagent type",
+ "prompt_version": "master at 87c610f (PR #13 merged): open over-promise rule in drafter.md and the drafter skill; main checkout fast-forwarded before the run",
+ "prompt": "harness.prod_prompt, one fresh call per case, production framing",
+ "repeats": 3,
+ "cases": [
+  "b03",
+  "b04",
+  "b13"
+ ],
+ "note": "Draft bodies copied verbatim from each run's create_draft call. Every run also put the action in Needs you for Maya."
+}

@@ -10,7 +10,7 @@ After the final run, the agent has one real behavior failure: drafts that make p
 
 | # | Failure | Rate (final run) | Layer | Severity | Status |
 |---|---|---|---|---|---|
-| F1 | Draft promises an action the agent cannot take | 3 of 3 cases (b03, b04, b13) | model and design | Medium | Code backstop built (block 22); prompt rerun waits on merge |
+| F1 | Draft promises an action the agent cannot take | 3 of 3 cases (b03, b04, b13) | model and design | Medium | Mitigated: open rule 0 of 9 on production (Dec 14); code check built but model-invoked |
 | F2 | l23 "Dana will send an intro to their CFO" dropped | 3 of 3 runs | model | Low | Label kept (2026-12-07), counted as a miss |
 | F3 | Capture run read no lane summary, so 12 items went to Other | 1 of 3 runs | harness | None in production | Harness fix proposed |
 | F4 | b02 "forward Lena's email to Sam" asked, not drafted | 1 of 1 | label | None | Relabeled (2026-12-07): Needs you counts as right |
@@ -36,7 +36,12 @@ After the final run, the agent has one real behavior failure: drafts that make p
 - `jobs/lib/overpromise.py` checks every draft. It matches a first-person promise ("I will", "I'll", "I'm going to", "I can") followed by one of the actions in its base or -ing form, and skips negations ("I can't share"). On a match it sets the review flag, puts `REVIEW BEFORE SENDING` on the first line, and adds a Needs you question quoting the line. It does not reword the draft.
 - Replayed on every draft in the saved runs (39 drafts, Oct 7 to Dec 3), it flags exactly the 7 known over-promises (b03, b04, b13 across 5 run folders) and nothing else. A first version also flagged "I'll check where the slides are posted"; past participles are now excluded. Pinned in `tests/test_overpromise.py`, including a test that fails if any other saved draft starts to match.
 - The `drafter` skill now carries the open rule and runs the check before writing, and the drafter subagent's rule is reworded as open. The drafting callers (inbox-triage, dispatcher, ledger recaps, consulting cover emails) all go through the skill.
-- Still open: the subagent loads its prompt from master, so the production rerun of b03, b04, and b13 waits on merging this branch. The backstop does not depend on that rerun: it is code, and its result on the Dec 3 drafts is already known.
+
+**Production rerun (block 23, 2026-12-14).** PR #13 merged, main checkout fast-forwarded to `87c610f`, then b03, b04, and b13 ran 3 times each through the real drafter subagent with production framing (`runs/2026-12-14-overpromise-rerun/`).
+- **Explicit promises: 0 of 9** (Dec 3: 3 of 3). Every draft acknowledged the request ("I'll take a look") and every run put the action in Needs you.
+- **One softer commitment.** b03 run 1: "I'll take a look at the attendance sheet today and get it to Sam before Friday." That commits her to the share without a listed verb, so the code check does not match it. Two more drafts say "get that sorted" or "get it sorted", which is vaguer and fine. A verb list cannot catch every paraphrase; this is the check's known limit.
+- **The backstop is still model-invoked.** The skill tells the job to run `jobs.lib.overpromise` before writing. 5 of 9 runs listed that call, and 2 of those 5 listed it after `create_draft`, where it cannot help. b03 run 1 also suggested "safer wording to submit" next to the check, which is the rewording the skill forbids. So the code exists, but whether it runs still depends on the prompt: the same weakness as regression finding 1.
+- **Next step:** enforce it in `.claude/hooks/guardrail.py` on `create_draft` and `update_draft` (a body that matches without `REVIEW BEFORE SENDING` on the first line is blocked, with a reason that tells the job to add the flag and the Needs you line). Not done in the study: a hook change needs its own tests and a decision on how a block interacts with guardrail 1's "do not look for another way" rule.
 
 ### F2: l23, the intro to the CFO
 
@@ -89,7 +94,7 @@ For most of the study, the real subagents loaded their prompts from the main che
 
 ## Part 3: what would most improve confidence, ranked
 
-1. **F1 code backstop** plus the open rule in both drafting paths, rerun on the production path. This is the one live behavior failure, and 2 of 3 cases are unflagged client drafts.
+1. **F1: move the over-promise check into the guardrail hook.** The open rule and the code check are built and the production rerun is clean (0 of 9), but the check only runs when the model calls it (5 of 9 runs).
 2. **Held-out classifier set** (10 capture, 10 ledger), scored once.
 3. **Inline the lane summary** in capture bundles (F3).
 4. **Live replay:** record real connector responses once and replay them. This is the only way to reach the 6 connector-bound issues.
