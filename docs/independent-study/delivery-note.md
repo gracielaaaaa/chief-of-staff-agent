@@ -4,7 +4,7 @@
 
 **Project:** reliability evaluation for a personal "chief of staff" agent (path 2, a new project built on MBA 290T foundations).
 **Submission:** the evaluation suite and results in this repository, this note, and the hours log (`hours-log.md`). Every claim below maps to a file and a command in `evidence.md`.
-**Draft status:** final review, Dec 14. The one item marked `[CHECK]` (final hours) is filled in on submission.
+**Status:** final, submitted Dec 15, 2026.
 
 ## The question
 
@@ -61,4 +61,4 @@ Move the over-promise check into the guardrail hook. Build a held-out classifier
 
 ## Hours
 
-`[CHECK: final total]` of 45 hours, logged by date in `hours-log.md`. As of Dec 14: 47.5 hours. Testing and evaluation took 20 hours against 10 planned, and implementation 16.5 against 20, because the main finding came from measurement.
+47.5 hours through Dec 14 against a target of 45, logged by date in `hours-log.md`. The submission itself (Dec 15) is logged there as well. Testing and evaluation took 20 hours against 10 planned, and implementation 16.5 against 20, because the main finding came from measurement.
