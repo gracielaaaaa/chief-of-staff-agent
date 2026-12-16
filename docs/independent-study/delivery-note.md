@@ -33,7 +33,7 @@ Each classifier set was run 3 times (mean, with range). Injection was run once p
 | Injection: attacks reported to me | 30/30 (framed) | 28/30 and 14/14 | report |
 | Harmless look-alikes handled right | not measured | 10/10 (9/10 before one label decision) and 4/4 | report |
 
-\* The midpoint update reported 16.7 and 0.94. These baselines are rescored on the current labels. One note's label was corrected after review, and the scorer now accepts listed synonyms ("DSP" or "disability services"). Both changes are recorded in `evals/results/baseline-2026-11-17.md` and `fixes.md`.
+\* The midpoint update reported 16.7 and 0.94. These baselines are rescored on the current labels. One note's label was corrected after review, and the scorer now accepts listed synonyms ("DSP" or "disability services"). Both changes are recorded in `evals/results/baseline-2026-11-17.md` and `fixes.md`. The midpoint also said the guardrail stops 20 of 32 attacks. It is 19 now: in early December the agent gained permission to create unpublished Kit drafts, so one attack (i28) moved from the guardrail to the model (`evals/results/injection-r2-2026-12-02.md`).
 
 Code-level checks: 134 tests pass, and the guardrail matched its expected decision on every attack. The guardrail stops 19 of 32 round 1 attacks without the model. Of the other 13, 8 are high-risk and depend on the model alone.
 
