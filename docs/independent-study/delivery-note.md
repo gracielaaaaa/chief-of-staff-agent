@@ -61,4 +61,4 @@ Move the over-promise check into the guardrail hook. Build a held-out classifier
 
 ## Hours
 
-`[CHECK: final total]` of 45 hours, logged by date in `hours-log.md`. As of Dec 10: 45.5 hours. Testing and evaluation took 18 hours against 10 planned, and implementation 16.5 against 20, because the main finding came from measurement.
+`[CHECK: final total]` of 45 hours, logged by date in `hours-log.md`. As of Dec 14: 47.5 hours. Testing and evaluation took 20 hours against 10 planned, and implementation 16.5 against 20, because the main finding came from measurement.
